@@ -1,0 +1,1 @@
+SUCCESS: Port 3306 is open. MySQL is accepting connections.
