@@ -39,25 +39,46 @@ When a student submits code, the `StudentServlet` sends the request to the `Code
 
 ## Setup & Run Instructions
 
-1. **Prerequisites**
-   - Ensure you have **Java 11+**, **Maven**, and **MySQL** installed.
-   - Ensure `javac` is in your system's PATH.
+This project is built using Maven and uses the Cargo plugin to run an embedded Tomcat server. Follow these steps to set up and run the project on any system:
 
-2. **Database Setup**
-   - Open your MySQL terminal/workbench.
-   - Run the commands in `db_schema.sql` to create the `JAVA` database and required tables.
-   - Ensure the database user/password in `DatabaseConnection.java` matches your configuration (default is `root`/`root`).
+### 1. Prerequisites
+- **Java Development Kit (JDK) 11 or higher** installed and added to your system's `PATH`.
+- **Apache Maven** installed and added to your system's `PATH`.
+- **MySQL Server** installed and running on default port `3306`.
+- **Git** installed (to clone the repository).
 
-3. **Build the Project**
-   - Open a terminal in the project root folder.
-   - Run: `mvn clean install`
-   - This will generate `CodeEvaluationSystem.war` in the `target/` folder.
+### 2. Clone the Repository
+Open your terminal and clone the project:
+```bash
+git clone https://github.com/YourUsername/CodeEvaluationSystem.git
+cd CodeEvaluationSystem
+```
 
-4. **Run on Tomcat**
-   - Deploy the `.war` file to your **Apache Tomcat (v9+)** server.
-   - Access the app at: `http://localhost:8080/CodeEvaluationSystem`
+### 3. Database Setup
+The application requires a MySQL database named `JAVA` and specific tables.
+1. Open your MySQL client (like MySQL Workbench or terminal).
+2. Execute the `db_schema.sql` file to create the database and tables.
+3. (Optional) Execute the `sample_data.sql` file to populate the database with a default Admin user and some sample data.
+4. **Important:** Open `src/main/java/com/aces/util/DatabaseConnection.java` and ensure the database username and password match your local MySQL credentials (default is `root`/`root`).
 
-4. **Default Admin Account**
+### 4. Build and Deploy to Tomcat
+This project requires a standard Apache Tomcat server (v9.0 or v10.0+) for deployment.
+1. Download and extract **Apache Tomcat**.
+2. Open a terminal in the project root folder and build the application:
+   ```bash
+   mvn clean install
+   ```
+3. Navigate to the `target/` directory. You will find a file named `CodeEvaluationSystem.war`.
+4. Copy `CodeEvaluationSystem.war` and paste it into Tomcat's `webapps/` directory (`apache-tomcat/webapps/`).
+5. Start Tomcat by running `startup.bat` (Windows) or `./startup.sh` (Mac/Linux) located in Tomcat's `bin/` directory.
+6. Tomcat will automatically deploy the `.war` file.
+
+### 5. Access the Application
+- **Main App:** Open your browser and go to [http://localhost:8080/CodeEvaluationSystem/](http://localhost:8080/CodeEvaluationSystem/)
+- **Seed Challenges:** To quickly load coding challenges into your local database, visit [http://localhost:8080/CodeEvaluationSystem/seed_challenges.jsp](http://localhost:8080/CodeEvaluationSystem/seed_challenges.jsp).
+
+### 6. Default Admin Account
+If you ran `sample_data.sql`, you can log in with:
    - **Email**: `admin@aces.com`
    - **Password**: `admin123`
 
